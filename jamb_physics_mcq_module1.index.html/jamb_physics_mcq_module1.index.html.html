@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAMB Physics MCQ — Module 1: Mechanics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0E0E0F;
+  --ink2: #3A3A3C;
+  --muted: #7A7A80;
+  --border: #E4E4E6;
+  --surface: #F7F7F8;
+  --white: #FFFFFF;
+  --purple: #4B3FD8;
+  --purple-light: #EEECfD;
+  --green: #1A6B3C;
+  --green-light: #E6F4ED;
+  --red: #B52A2A;
+  --red-light: #FAEAEA;
+  --amber: #8A4F00;
+  --amber-light: #FEF3E3;
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #F0EFF8;
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* HEADER */
+.site-header {
+  background: var(--purple);
+  padding: 0 1.25rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.12);
+}
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: -0.02em;
+}
+.logo span { opacity: 0.6; font-weight: 500; }
+.header-score {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+  background: rgba(255,255,255,0.15);
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+/* HERO */
+.hero {
+  background: var(--purple);
+  padding: 2rem 1.25rem 2.5rem;
+  color: white;
+}
+.hero-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.65;
+  margin-bottom: 10px;
+}
+.hero-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(22px, 5vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+.hero-title em { font-style: normal; opacity: 0.55; }
+.hero-meta {
+  font-size: 13px;
+  opacity: 0.7;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* PROGRESS STRIP */
+.progress-strip {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.prog-bar {
+  flex: 1;
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.prog-fill {
+  height: 100%;
+  background: var(--purple);
+  border-radius: 3px;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+.prog-text {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* FILTERS */
+.filter-wrap {
+  padding: 16px 1.25rem 8px;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.filter-wrap::-webkit-scrollbar { display: none; }
+.filter-btn {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1.5px solid var(--border);
+  background: white;
+  color: var(--ink2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--purple); color: var(--purple); }
+.filter-btn.active { background: var(--purple); border-color: var(--purple); color: white; }
+
+/* MAIN */
+.main { padding: 8px 1.25rem 80px; max-width: 680px; margin: 0 auto; }
+
+/* QUESTION CARD */
+.q-card {
+  background: white;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.q-card.answered-correct { border-color: var(--green); }
+.q-card.answered-wrong { border-color: var(--red); }
+
+.q-top {
+  padding: 14px 16px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.q-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  min-width: 28px;
+}
+.q-topic-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 20px;
+}
+.diff-badge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 20px;
+  margin-left: auto;
+}
+.diff-easy { background: var(--green-light); color: var(--green); }
+.diff-med { background: var(--amber-light); color: var(--amber); }
+.diff-hard { background: var(--red-light); color: var(--red); }
+
+.q-text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+  padding: 0 16px 14px;
+  font-weight: 500;
+}
+
+.options { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 7px; }
+.opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-size: 14px;
+  color: var(--ink2);
+  line-height: 1.5;
+}
+.opt:hover:not(.locked) { border-color: var(--purple); background: var(--purple-light); color: var(--purple); }
+.opt .letter {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--muted);
+  flex-shrink: 0;
+  width: 18px;
+  margin-top: 1px;
+}
+.opt.correct {
+  background: var(--green-light);
+  border-color: var(--green);
+  color: var(--green);
+}
+.opt.correct .letter { color: var(--green); }
+.opt.wrong {
+  background: var(--red-light);
+  border-color: var(--red);
+  color: var(--red);
+}
+.opt.wrong .letter { color: var(--red); }
+.opt.locked { cursor: default; }
+.opt.reveal-correct {
+  background: var(--green-light);
+  border-color: var(--green);
+  color: var(--green);
+  opacity: 0.7;
+}
+
+.q-footer {
+  border-top: 1px solid var(--border);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.explain-btn {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--purple);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-family: 'Space Grotesk', sans-serif;
+}
+.explain-btn:hover { opacity: 0.75; }
+.result-icon {
+  font-size: 16px;
+  display: none;
+}
+.explanation {
+  font-size: 13px;
+  color: var(--ink2);
+  line-height: 1.6;
+  padding: 0 16px 14px;
+  border-top: 1px dashed var(--border);
+  display: none;
+  margin-top: -1px;
+}
+.explanation.show { display: block; }
+.explanation strong { color: var(--purple); }
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--ink);
+  color: white;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 20px;
+  opacity: 0;
+  transition: all 0.3s;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 999;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* RESET BAR */
+.reset-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0; right: 0;
+  background: white;
+  border-top: 1px solid var(--border);
+  padding: 12px 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 90;
+}
+.reset-stat {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.reset-stat span { color: var(--muted); font-weight: 500; }
+.reset-btn {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--purple);
+  background: var(--purple-light);
+  border: none;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.reset-btn:hover { opacity: 0.85; }
+
+/* Empty state */
+.empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo">JAMB Physics <span>/ Quadri</span></div>
+  <div class="header-score" id="header-score">0 / 25</div>
+</header>
+
+<div class="hero">
+  <div class="hero-eyebrow">Module 1 · Mechanics and Motion</div>
+  <div class="hero-title">25 JAMB-style questions.<br><em>How many can you get?</em></div>
+  <div class="hero-meta">
+    <span>⚡ 5 topics</span>
+    <span>📋 25 questions</span>
+    <span>🎯 Tap to answer</span>
+  </div>
+</div>
+
+<div class="progress-strip">
+  <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+  <div class="prog-text" id="prog-text">0 of 25 answered</div>
+</div>
+
+<div class="filter-wrap">
+  <button class="filter-btn active" onclick="filter('all', this)">All 25</button>
+  <button class="filter-btn" onclick="filter('t1', this)">Vectors</button>
+  <button class="filter-btn" onclick="filter('t2', this)">Kinematics</button>
+  <button class="filter-btn" onclick="filter('t3', this)">Newton's Laws</button>
+  <button class="filter-btn" onclick="filter('t4', this)">Energy</button>
+  <button class="filter-btn" onclick="filter('t5', this)">Projectile</button>
+</div>
+
+<main class="main" id="qlist"></main>
+
+<div class="reset-bar">
+  <div class="reset-stat" id="reset-stat">Score: <span>— / —</span></div>
+  <button class="reset-btn" onclick="resetAll()">Reset quiz</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const QUESTIONS = [
+  {id:1,topic:"t1",topicLabel:"Vectors",topicColor:"#4B3FD8",diff:"easy",
+   q:"A vector quantity is one that has:",
+   opts:["Magnitude only","Direction only","Both magnitude and direction","Neither magnitude nor direction"],
+   ans:2,exp:"Vectors have <strong>both magnitude and direction</strong>. Scalars have magnitude only. Examples of vectors: velocity, force, displacement."},
+  {id:2,topic:"t1",topicLabel:"Vectors",topicColor:"#4B3FD8",diff:"med",
+   q:"Two forces of 3 N and 4 N act at right angles to each other. Their resultant is:",
+   opts:["1 N","5 N","7 N","12 N"],
+   ans:1,exp:"R = √(3² + 4²) = √25 = <strong>5 N</strong>. Classic 3-4-5 Pythagorean triple — memorise it!"},
+  {id:3,topic:"t1",topicLabel:"Vectors",topicColor:"#4B3FD8",diff:"med",
+   q:"A force of 10 N acts at 60° to the horizontal. Its horizontal component is:",
+   opts:["5 N","5√3 N","10√3 N","10 N"],
+   ans:0,exp:"Horizontal component = F cos θ = 10 × cos 60° = 10 × 0.5 = <strong>5 N</strong>."},
+  {id:4,topic:"t1",topicLabel:"Vectors",topicColor:"#4B3FD8",diff:"hard",
+   q:"Three coplanar forces are in equilibrium. If two forces are 6 N and 8 N perpendicular to each other, the third force is:",
+   opts:["2 N","10 N","14 N","48 N"],
+   ans:1,exp:"For equilibrium the third force equals the resultant of the other two. R = √(6² + 8²) = √100 = <strong>10 N</strong>."},
+  {id:5,topic:"t1",topicLabel:"Vectors",topicColor:"#4B3FD8",diff:"easy",
+   q:"Which of the following is a scalar quantity?",
+   opts:["Weight","Velocity","Temperature","Displacement"],
+   ans:2,exp:"<strong>Temperature</strong> has magnitude only — no direction. Weight, velocity, and displacement are all vectors."},
+  {id:6,topic:"t2",topicLabel:"Kinematics",topicColor:"#1A6B3C",diff:"easy",
+   q:"A body starts from rest and accelerates uniformly at 4 m/s² for 5 seconds. Its final velocity is:",
+   opts:["0.8 m/s","9 m/s","20 m/s","100 m/s"],
+   ans:2,exp:"v = u + at = 0 + (4 × 5) = <strong>20 m/s</strong>. u = 0 because the body starts from rest."},
+  {id:7,topic:"t2",topicLabel:"Kinematics",topicColor:"#1A6B3C",diff:"med",
+   q:"A ball is dropped from a height of 80 m. Taking g = 10 m/s², the time to reach the ground is:",
+   opts:["4 s","8 s","16 s","40 s"],
+   ans:0,exp:"s = ut + ½at²: 80 = 0 + ½(10)t², t² = 16, t = <strong>4 s</strong>."},
+  {id:8,topic:"t2",topicLabel:"Kinematics",topicColor:"#1A6B3C",diff:"med",
+   q:"A car decelerates from 30 m/s to rest over 45 m. The deceleration is:",
+   opts:["5 m/s²","10 m/s²","15 m/s²","20 m/s²"],
+   ans:1,exp:"v² = u² + 2as: 0 = 900 + 2a(45), a = –10 m/s². Deceleration = <strong>10 m/s²</strong>."},
+  {id:9,topic:"t2",topicLabel:"Kinematics",topicColor:"#1A6B3C",diff:"hard",
+   q:"A stone is thrown vertically upward at 20 m/s. How high does it rise? (g = 10 m/s²)",
+   opts:["10 m","20 m","40 m","80 m"],
+   ans:1,exp:"v² = u² − 2gH. At max height v = 0: 0 = 400 − 20H, H = <strong>20 m</strong>."},
+  {id:10,topic:"t2",topicLabel:"Kinematics",topicColor:"#1A6B3C",diff:"hard",
+   q:"The area under a velocity–time graph represents:",
+   opts:["Acceleration","Speed","Displacement","Force"],
+   ans:2,exp:"Area under v–t graph = <strong>displacement</strong>. Gradient of v–t graph = acceleration."},
+  {id:11,topic:"t3",topicLabel:"Newton's Laws",topicColor:"#8A4F00",diff:"easy",
+   q:"Newton's first law of motion is also called the law of:",
+   opts:["Acceleration","Inertia","Action and reaction","Conservation of momentum"],
+   ans:1,exp:"Newton's 1st law is the law of <strong>inertia</strong> — a body resists changes to its state of rest or motion."},
+  {id:12,topic:"t3",topicLabel:"Newton's Laws",topicColor:"#8A4F00",diff:"med",
+   q:"A 5 kg mass is pushed with a net force of 20 N. Its acceleration is:",
+   opts:["0.25 m/s²","4 m/s²","25 m/s²","100 m/s²"],
+   ans:1,exp:"F = ma → a = F/m = 20/5 = <strong>4 m/s²</strong>."},
+  {id:13,topic:"t3",topicLabel:"Newton's Laws",topicColor:"#8A4F00",diff:"med",
+   q:"A 10 kg body rests on a surface. Coefficient of friction = 0.3. The frictional force is: (g = 10 m/s²)",
+   opts:["3 N","30 N","33 N","300 N"],
+   ans:1,exp:"N = mg = 100 N. Friction f = μN = 0.3 × 100 = <strong>30 N</strong>."},
+  {id:14,topic:"t3",topicLabel:"Newton's Laws",topicColor:"#8A4F00",diff:"hard",
+   q:"Masses of 3 kg and 5 kg are connected over a frictionless pulley. The acceleration of the system is: (g = 10 m/s²)",
+   opts:["1.25 m/s²","2.5 m/s²","5 m/s²","10 m/s²"],
+   ans:1,exp:"Atwood: a = (m₂−m₁)g/(m₁+m₂) = (2×10)/8 = <strong>2.5 m/s²</strong>."},
+  {id:15,topic:"t3",topicLabel:"Newton's Laws",topicColor:"#8A4F00",diff:"easy",
+   q:"When a gun fires a bullet, the gun recoils. This is Newton's:",
+   opts:["First law","Second law","Third law","Law of gravitation"],
+   ans:2,exp:"Action (bullet forward) = Reaction (gun backward). This is Newton's <strong>third law</strong>."},
+  {id:16,topic:"t4",topicLabel:"Energy",topicColor:"#B52A2A",diff:"easy",
+   q:"A force of 50 N moves a body 10 m in the direction of the force. Work done is:",
+   opts:["5 J","60 J","500 J","5000 J"],
+   ans:2,exp:"W = Fs = 50 × 10 = <strong>500 J</strong>. (cos 0° = 1 since force is parallel to displacement)."},
+  {id:17,topic:"t4",topicLabel:"Energy",topicColor:"#B52A2A",diff:"med",
+   q:"A 2 kg mass moving at 6 m/s has kinetic energy of:",
+   opts:["6 J","12 J","36 J","72 J"],
+   ans:2,exp:"KE = ½mv² = ½ × 2 × 36 = <strong>36 J</strong>."},
+  {id:18,topic:"t4",topicLabel:"Energy",topicColor:"#B52A2A",diff:"med",
+   q:"A machine does 600 J useful work from 1000 J input. Its efficiency is:",
+   opts:["40%","50%","60%","167%"],
+   ans:2,exp:"Efficiency = (useful output / input) × 100 = 600/1000 × 100 = <strong>60%</strong>."},
+  {id:19,topic:"t4",topicLabel:"Energy",topicColor:"#B52A2A",diff:"hard",
+   q:"A 40 N force acts at 60° to the direction of motion. The body moves 5 m. Work done is:",
+   opts:["100 J","173 J","200 J","346 J"],
+   ans:0,exp:"W = Fs cosθ = 40 × 5 × cos 60° = 200 × 0.5 = <strong>100 J</strong>."},
+  {id:20,topic:"t4",topicLabel:"Energy",topicColor:"#B52A2A",diff:"hard",
+   q:"A pump raises 500 kg of water per minute to 12 m height. Power of the pump: (g = 10 m/s²)",
+   opts:["1000 W","1500 W","6000 W","60000 W"],
+   ans:0,exp:"W/min = mgh = 500×10×12 = 60000 J. Power = 60000/60 = <strong>1000 W</strong>."},
+  {id:21,topic:"t5",topicLabel:"Projectile",topicColor:"#2B4FA8",diff:"easy",
+   q:"The angle of projection giving maximum horizontal range is:",
+   opts:["30°","45°","60°","90°"],
+   ans:1,exp:"Maximum range at <strong>45°</strong> because sin 2θ is maximum (= 1) when θ = 45°."},
+  {id:22,topic:"t5",topicLabel:"Projectile",topicColor:"#2B4FA8",diff:"med",
+   q:"A ball is projected at 30 m/s at 45°. Taking g = 10 m/s², the maximum range is:",
+   opts:["45 m","60 m","90 m","180 m"],
+   ans:2,exp:"R = u² sin 2θ / g = (900 × 1)/10 = <strong>90 m</strong>."},
+  {id:23,topic:"t5",topicLabel:"Projectile",topicColor:"#2B4FA8",diff:"med",
+   q:"At the maximum height of a projectile, the vertical velocity is:",
+   opts:["Maximum","Equal to horizontal component","Zero","Equal to initial velocity"],
+   ans:2,exp:"At maximum height the projectile stops moving vertically — vertical velocity = <strong>zero</strong>. Horizontal velocity is unchanged."},
+  {id:24,topic:"t5",topicLabel:"Projectile",topicColor:"#2B4FA8",diff:"hard",
+   q:"A satellite in circular orbit — the centripetal force is provided by:",
+   opts:["The rocket engine","Atmospheric drag","Gravitational attraction","Normal reaction"],
+   ans:2,exp:"<strong>Gravity</strong> provides the centripetal force for a satellite in orbit. No engine is needed once in orbit."},
+  {id:25,topic:"t5",topicLabel:"Projectile",topicColor:"#2B4FA8",diff:"hard",
+   q:"A 1000 kg car moves at 20 m/s around a circular track of radius 50 m. Centripetal force required:",
+   opts:["400 N","2000 N","4000 N","8000 N"],
+   ans:3,exp:"F = mv²/r = 1000 × 400/50 = <strong>8000 N</strong>."},
+];
+
+let answered = {};
+let currentFilter = 'all';
+
+function filter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+
+function render() {
+  const list = document.getElementById('qlist');
+  const filtered = QUESTIONS.filter(q => currentFilter === 'all' || q.topic === currentFilter);
+  if (!filtered.length) { list.innerHTML = '<div class="empty">No questions in this filter.</div>'; return; }
+
+  list.innerHTML = '';
+  filtered.forEach(q => {
+    const state = answered[q.id];
+    const letters = ['A','B','C','D'];
+    const card = document.createElement('div');
+    card.className = 'q-card' + (state !== undefined ? (state === q.ans ? ' answered-correct' : ' answered-wrong') : '');
+    card.id = 'card' + q.id;
+
+    card.innerHTML = `
+      <div class="q-top">
+        <span class="q-num">Q${q.id}</span>
+        <span class="q-topic-badge" style="background:${q.topicColor}18;color:${q.topicColor}">${q.topicLabel}</span>
+        <span class="diff-badge diff-${q.diff === 'med' ? 'med' : q.diff}">${q.diff === 'med' ? 'Medium' : q.diff === 'easy' ? 'Easy' : 'Hard'}</span>
+      </div>
+      <div class="q-text">${q.q}</div>
+      <div class="options">
+        ${q.opts.map((o, i) => {
+          let cls = 'opt';
+          if (state !== undefined) {
+            cls += ' locked';
+            if (i === q.ans) cls += ' correct';
+            else if (i === state && state !== q.ans) cls += ' wrong';
+          }
+          return `<div class="${cls}" onclick="attempt(${q.id}, ${i})">
+            <span class="letter">${letters[i]}</span>
+            <span>${o}</span>
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="q-footer">
+        <button class="explain-btn" onclick="toggleExplain(${q.id})">
+          ${state !== undefined ? '📖 See explanation' : 'Show answer'}
+        </button>
+        <span class="result-icon" id="icon${q.id}" style="display:${state !== undefined ? 'block' : 'none'}">
+          ${state !== undefined ? (state === q.ans ? '✅' : '❌') : ''}
+        </span>
+      </div>
+      <div class="explanation" id="exp${q.id}">
+        ${q.exp}
+      </div>
+    `;
+    list.appendChild(card);
+  });
+}
+
+function attempt(qid, choice) {
+  if (answered[qid] !== undefined) return;
+  const q = QUESTIONS.find(x => x.id === qid);
+  answered[qid] = choice;
+
+  const correct = choice === q.ans;
+  showToast(correct ? '✅ Correct!' : '❌ Not quite — check the explanation');
+  updateScore();
+  render();
+
+  // auto-show explanation
+  setTimeout(() => {
+    const exp = document.getElementById('exp' + qid);
+    if (exp) exp.classList.add('show');
+  }, 100);
+}
+
+function toggleExplain(qid) {
+  const exp = document.getElementById('exp' + qid);
+  if (exp) exp.classList.toggle('show');
+}
+
+function updateScore() {
+  const total = Object.keys(answered).length;
+  const correct = Object.values(answered).filter((v, i) => {
+    const qid = Object.keys(answered)[i];
+    const q = QUESTIONS.find(x => x.id == qid);
+    return q && v === q.ans;
+  }).length;
+
+  document.getElementById('header-score').textContent = correct + ' / 25';
+  document.getElementById('prog-fill').style.width = (total / 25 * 100) + '%';
+  document.getElementById('prog-text').textContent = total + ' of 25 answered';
+  document.getElementById('reset-stat').innerHTML = `Score: <span>${correct} correct / ${total} answered</span>`;
+}
+
+function resetAll() {
+  answered = {};
+  updateScore();
+  render();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+render();
+</script>
+</body>
+</html>
